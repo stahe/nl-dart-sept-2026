@@ -1,0 +1,1670 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Inleiding tot de taal Dart aan de hand van voorbeelden">
+      
+      
+        <meta name="author" content="Serge Tahé">
+      
+      
+        <link rel="canonical" href="https://stahe.github.io/nl-dart-sept-2026/de-http-functies-in-dart.html">
+      
+      
+        <link rel="prev" href="een-nestjs-server-installeren.html">
+      
+      
+        <link rel="next" href="http-clients-voor-de-belastingberekeningsservice.html">
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>5. De HTTP-functies in Dart - Inleiding tot de taal Dart aan de hand van voorbeelden</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="stylesheets/focus.css">
+    
+      <link rel="stylesheet" href="stylesheets/bidi.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EBZC3JVJNR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var siteName = "Inleiding tot de taal Dart aan de hand van voorbeelden";
+    gtag('config', 'G-EBZC3JVJNR', {
+        'page_title': siteName
+    });
+  </script>
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-de-http-functies-in-dart" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="index.html" title="Inleiding tot de taal Dart aan de hand van voorbeelden" class="md-header__button md-logo" aria-label="Inleiding tot de taal Dart aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Inleiding tot de taal Dart aan de hand van voorbeelden
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              5. De HTTP-functies in Dart
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar donkere modus"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar donkere modus" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="blue" data-md-color-accent="purple"  aria-label="Overschakelen naar lichte modus"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Overschakelen naar lichte modus" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://stahe.github.io/nl-dart-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="index.html" title="Inleiding tot de taal Dart aan de hand van voorbeelden" class="md-nav__button md-logo" aria-label="Inleiding tot de taal Dart aan de hand van voorbeelden" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Inleiding tot de taal Dart aan de hand van voorbeelden
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://stahe.github.io/nl-dart-sept-2026" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Welkom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="inleiding.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inleiding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-ontwikkelomgeving-inrichten.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Een ontwikkelomgeving inrichten
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="de-basisbeginselen.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. De basisbeginselen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="een-nestjs-server-installeren.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Een NestJS-server installeren
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. De HTTP-functies in Dart
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="de-http-functies-in-dart.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. De HTTP-functies in Dart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#51-hulpmiddelen-voor-http-kiezen" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1. Hulpmiddelen voor HTTP kiezen
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#52-de-belastingberekeningsserver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2. De belastingberekeningsserver
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5.2. De belastingberekeningsserver">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#521-script-dart_fetch_01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.1. script [dart_fetch_01]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#522-script-dart_fetch_02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.2. script [dart_fetch_02]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#523-script-dart_fetch_03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.3. script [dart_fetch_03]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#524-script-dart_dio_01" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.4. script [dart_dio_01]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#525-script-dart_dio_02" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.5. script [dart_dio_02]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#526-script-dart_dio_03" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.6. script [dart_dio_03]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#527-conclusie" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2.7. Conclusie
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="http-clients-voor-de-belastingberekeningsservice.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. HTTP-clients voor de belastingberekeningsservice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="databasetoegang.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Databasetoegang
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="conclusie.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Conclusie
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-de-http-functies-in-dart">5. <span style="color: #2e74b5">De HTTP-functies in Dart</span></h1>
+<p><img src="images/100000000000012200000138B25AAC68.png" width="145" height="156" style="width:3.836cm;height:4.128cm;" alt="Image" class="odt-zoomable" data-zoom-src="images/100000000000012200000138B25AAC68.png" /></p>
+<h2 id="51-hulpmiddelen-voor-http-kiezen">5.1. <span style="color: #2e74b5">Hulpmiddelen voor HTTP kiezen</span></h2>
+<p>In tegenstelling tot JavaScript/TypeScript, dat een NATIEVE functie [fetch] biedt (zowel in de browser als in Node.js), biedt Dart in zijn standaardbibliotheek GEEN client op hoog niveau ([dart:io] biedt alleen een [HttpClient] op laag niveau, die omslachtig is om rechtstreeks te gebruiken). Twee externe pakketten dekken samen precies hetzelfde terrein als [fetch] en [axios] in de TypeScript-cursus:</p>
+<ul>
+<li>[package:http] (pub.dev/packages/http), onderhouden door het Dart-team zelf: een eenvoudige API op laag niveau, zonder globale configuratie of interceptors—de rol van [fetch].</li>
+<li>[package:dio] (pub.dev/packages/dio): globale configuratie ([baseUrl], [timeout]), interceptors, verbeterde foutafhandeling ([DioException.response])—de rol van [axios].</li>
+</ul>
+<h2 id="52-de-belastingberekeningsserver">5.2. <span style="color: #2e74b5">De belastingberekeningsserver</span></h2>
+<p>Alle scripts in dit hoofdstuk richten zich op de NestJS-server die in het vorige hoofdstuk is geïnstalleerd, op het adres [http://localhost:3000/main.php]. Controleer voordat u de volgende scripts test of uw NestJS-server draait. Om te werken moet ook de tool Laragon draaien.</p>
+<h3 id="521-script-dart_fetch_01">5.2.1. <span style="color: #1f4d78">script [dart_fetch_01]</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-0-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-0-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-0-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-0-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-0-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-0-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-0-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-0-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-0-10">10</a></span>
+<span class="normal"><a href="#__codelineno-0-11">11</a></span>
+<span class="normal"><a href="#__codelineno-0-12">12</a></span>
+<span class="normal"><a href="#__codelineno-0-13">13</a></span>
+<span class="normal"><a href="#__codelineno-0-14">14</a></span>
+<span class="normal"><a href="#__codelineno-0-15">15</a></span>
+<span class="normal"><a href="#__codelineno-0-16">16</a></span>
+<span class="normal"><a href="#__codelineno-0-17">17</a></span>
+<span class="normal"><a href="#__codelineno-0-18">18</a></span>
+<span class="normal"><a href="#__codelineno-0-19">19</a></span>
+<span class="normal"><a href="#__codelineno-0-20">20</a></span>
+<span class="normal"><a href="#__codelineno-0-21">21</a></span>
+<span class="normal"><a href="#__codelineno-0-22">22</a></span>
+<span class="normal"><a href="#__codelineno-0-23">23</a></span>
+<span class="normal"><a href="#__codelineno-0-24">24</a></span>
+<span class="normal"><a href="#__codelineno-0-25">25</a></span>
+<span class="normal"><a href="#__codelineno-0-26">26</a></span>
+<span class="normal"><a href="#__codelineno-0-27">27</a></span>
+<span class="normal"><a href="#__codelineno-0-28">28</a></span>
+<span class="normal"><a href="#__codelineno-0-29">29</a></span>
+<span class="normal"><a href="#__codelineno-0-30">30</a></span>
+<span class="normal"><a href="#__codelineno-0-31">31</a></span>
+<span class="normal"><a href="#__codelineno-0-32">32</a></span>
+<span class="normal"><a href="#__codelineno-0-33">33</a></span>
+<span class="normal"><a href="#__codelineno-0-34">34</a></span>
+<span class="normal"><a href="#__codelineno-0-35">35</a></span>
+<span class="normal"><a href="#__codelineno-0-36">36</a></span>
+<span class="normal"><a href="#__codelineno-0-37">37</a></span>
+<span class="normal"><a href="#__codelineno-0-38">38</a></span>
+<span class="normal"><a href="#__codelineno-0-39">39</a></span>
+<span class="normal"><a href="#__codelineno-0-40">40</a></span>
+<span class="normal"><a href="#__codelineno-0-41">41</a></span>
+<span class="normal"><a href="#__codelineno-0-42">42</a></span>
+<span class="normal"><a href="#__codelineno-0-43">43</a></span>
+<span class="normal"><a href="#__codelineno-0-44">44</a></span>
+<span class="normal"><a href="#__codelineno-0-45">45</a></span>
+<span class="normal"><a href="#__codelineno-0-46">46</a></span>
+<span class="normal"><a href="#__codelineno-0-47">47</a></span>
+<span class="normal"><a href="#__codelineno-0-48">48</a></span>
+<span class="normal"><a href="#__codelineno-0-49">49</a></span>
+<span class="normal"><a href="#__codelineno-0-50">50</a></span>
+<span class="normal"><a href="#__codelineno-0-51">51</a></span>
+<span class="normal"><a href="#__codelineno-0-52">52</a></span>
+<span class="normal"><a href="#__codelineno-0-53">53</a></span>
+<span class="normal"><a href="#__codelineno-0-54">54</a></span>
+<span class="normal"><a href="#__codelineno-0-55">55</a></span>
+<span class="normal"><a href="#__codelineno-0-56">56</a></span>
+<span class="normal"><a href="#__codelineno-0-57">57</a></span>
+<span class="normal"><a href="#__codelineno-0-58">58</a></span>
+<span class="normal"><a href="#__codelineno-0-59">59</a></span>
+<span class="normal"><a href="#__codelineno-0-60">60</a></span>
+<span class="normal"><a href="#__codelineno-0-61">61</a></span>
+<span class="normal"><a href="#__codelineno-0-62">62</a></span>
+<span class="normal"><a href="#__codelineno-0-63">63</a></span>
+<span class="normal"><a href="#__codelineno-0-64">64</a></span>
+<span class="normal"><a href="#__codelineno-0-65">65</a></span>
+<span class="normal"><a href="#__codelineno-0-66">66</a></span>
+<span class="normal"><a href="#__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#__codelineno-0-68">68</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1">// dart_fetch_01.dart</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="c1">// Port van fetch-01.ts.</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1">// Keuze van HTTP-hulpmiddelen in Dart: het pakket [http] (pub.dev/packages/http),</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="c1">// onderhouden door het Dart-team zelf, speelt de rol van de native [fetch] van</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="c1">// Node.js/de browser - een eenvoudige API op laag niveau, zonder</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="c1">// globale configuratie of interceptors (in tegenstelling tot het pakket [dio],</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="c1">// dat de rol van [axios] speelt - zie dart_dio_01.dart).</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="k">import</span><span class="w"> </span><span class="s1">'dart:convert'</span><span class="p">;</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:http/http.dart'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">http</span><span class="p">;</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10"></a>
+<a id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="c1">// basis-URL van de server voor de belastingberekening (zie het hoofdstuk</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="c1">// "Installing a NestJS server")</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="k">const</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">baseUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'http://localhost:3000/main.php'</span><span class="p">;</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14"></a>
+<a id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="c1">// sessie initialiseren</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">initSession</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17"></a><span class="w">  </span><span class="c1">// [difference with TypeScript] het pakket [http] heeft geen</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18"></a><span class="w">  </span><span class="c1">// optie [timeout] op het verzoek zelf: we beperken de wachttijd door</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="w">  </span><span class="c1">// de Future te omhullen met de extensie [.timeout(...)] van dart:async,</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20"></a><span class="w">  </span><span class="c1">// die op ELKE Future werkt (niet alleen op HTTP-verzoeken)</span>
+<a id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="w">  </span><span class="c1">// - een algemener mechanisme dan AbortSignal.timeout() van fetch,</span>
+<a id="__codelineno-0-22" name="__codelineno-0-22"></a><span class="w">  </span><span class="c1">// dat specifiek is voor de native fetch.</span>
+<a id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="n">baseUrl</span><span class="p">).</span><span class="n">replace</span><span class="p">(</span><span class="nl">queryParameters:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="w">    </span><span class="s1">'action'</span><span class="o">:</span><span class="w"> </span><span class="s1">'init-session'</span><span class="p">,</span>
+<a id="__codelineno-0-25" name="__codelineno-0-25"></a><span class="w">    </span><span class="s1">'type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'json'</span><span class="p">,</span>
+<a id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="w">  </span><span class="p">});</span>
+<a id="__codelineno-0-27" name="__codelineno-0-27"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-28" name="__codelineno-0-28"></a><span class="w">    </span><span class="c1">// asynchroon verzoek - http.get() geeft een Future&lt;http.Response&gt; terug</span>
+<a id="__codelineno-0-29" name="__codelineno-0-29"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">stopwatch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Stopwatch</span><span class="p">()..</span><span class="n">start</span><span class="p">();</span>
+<a id="__codelineno-0-30" name="__codelineno-0-30"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="n">uri</span><span class="p">).</span><span class="n">timeout</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">));</span>
+<a id="__codelineno-0-31" name="__codelineno-0-31"></a><span class="w">    </span><span class="c1">// [response] is het volledige HTTP-antwoord van de server (HTTP-headers</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32"></a><span class="w">    </span><span class="c1">// + body) - we tonen het om de structuur te zien</span>
+<a id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"http response in Dart (duration=</span><span class="si">${</span><span class="n">stopwatch</span><span class="p">.</span><span class="n">elapsedMilliseconds</span><span class="si">}</span><span class="s2">ms) : "</span>
+<a id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="w">        </span><span class="s2">"statusCode=</span><span class="si">${</span><span class="n">response</span><span class="p">.</span><span class="n">statusCode</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-0-35" name="__codelineno-0-35"></a><span class="w">    </span><span class="c1">// we hebben toegang tot de HTTP-headers</span>
+<a id="__codelineno-0-36" name="__codelineno-0-36"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response headers=</span><span class="si">${</span><span class="n">response</span><span class="p">.</span><span class="n">headers</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-0-37" name="__codelineno-0-37"></a><span class="w">    </span><span class="c1">// [difference with TypeScript] anders dan bij fetch, waar response.json()</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38"></a><span class="w">    </span><span class="c1">// een aparte ASYNCHRONE methode is (een nieuwe Future), is de body van de</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39"></a><span class="w">    </span><span class="c1">// http.Response al volledig</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40"></a><span class="w">    </span><span class="c1">// SYNCHROON beschikbaar (response.body, een String): http.get() heeft al op</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41"></a><span class="w">    </span><span class="c1">// de hele body gewacht voordat het zijn resultaat teruggaf. jsonDecode() is hier dus</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="w">    </span><span class="c1">// geen asynchrone bewerking.</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">object</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">jsonDecode</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="n">body</span><span class="p">);</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"json response=</span><span class="si">$</span><span class="n">object</span><span class="s2">, type=</span><span class="si">${</span><span class="n">object</span><span class="p">.</span><span class="n">runtimeType</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">object</span><span class="p">;</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47"></a><span class="w">    </span><span class="c1">// we komen hier omdat de server met een foutcode antwoordde, of</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48"></a><span class="w">    </span><span class="c1">// omdat de http-client een exception wierp (netwerk onbereikbaar,</span>
+<a id="__codelineno-0-49" name="__codelineno-0-49"></a><span class="w">    </span><span class="c1">// time-out overschreden...)</span>
+<a id="__codelineno-0-50" name="__codelineno-0-50"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"fetch error in Dart=</span><span class="si">${</span><span class="n">error</span><span class="p">.</span><span class="n">runtimeType</span><span class="si">}</span><span class="s2">, </span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51"></a><span class="w">    </span><span class="c1">// we werpen de fout opnieuw</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52"></a><span class="w">    </span><span class="k">rethrow</span><span class="p">;</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-54" name="__codelineno-0-54"></a><span class="p">}</span>
+<a id="__codelineno-0-55" name="__codelineno-0-55"></a>
+<a id="__codelineno-0-56" name="__codelineno-0-56"></a><span class="c1">// de functie main voert de asynchrone functie [initSession] uit</span>
+<a id="__codelineno-0-57" name="__codelineno-0-57"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-58" name="__codelineno-0-58"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-59" name="__codelineno-0-59"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"HTTP request to the server in progress "</span>
+<a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="w">        </span><span class="s2">"---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-0-61" name="__codelineno-0-61"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">initSession</span><span class="p">();</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"success ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-0-63" name="__codelineno-0-63"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">response</span><span class="s2"> </span><span class="si">${</span><span class="n">response</span><span class="p">.</span><span class="n">runtimeType</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-0-64" name="__codelineno-0-64"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error=</span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-0-67" name="__codelineno-0-67"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-0-68" name="__codelineno-0-68"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>Regel 30: [http.get(uri).timeout(const Duration(seconds: 2))]: het pakket [http] heeft geen optie [timeout] op het verzoek zelf - we beperken de wachttijd door de [Future] te omhullen met de methode [.timeout(...)] van dart:async, die werkt op ELKE [Future], niet alleen op HTTP-verzoeken.</li>
+<li>Regel 43: [jsonDecode(response.body)]: in tegenstelling tot [fetch], waar [response.json()] een aparte ASYNCHRONE methode is, is de body van een [http.Response] al volledig SYNCHROON beschikbaar ([response.body], een [String]): [http.get()] heeft al op de volledige body gewacht voordat het zijn resultaat teruggaf.</li>
+</ul>
+<p>Het resultaat van de uitvoering is als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span>
+<span class="normal"><a href="#__codelineno-1-3">3</a></span>
+<span class="normal"><a href="#__codelineno-1-4">4</a></span>
+<span class="normal"><a href="#__codelineno-1-5">5</a></span>
+<span class="normal"><a href="#__codelineno-1-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>HTTP request to the server in progress ---------------------------------------------
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>http response in Dart (duration=73ms) : statusCode=200
+<a id="__codelineno-1-3" name="__codelineno-1-3"></a>response headers={x-powered-by: Express, connection: keep-alive, keep-alive: timeout=5, set-cookie: connect.sid=s%3AWxLD5aAAWVIL6pinZyP75L4COQi837LW.NmwJehFDFeCvZ0p6CKHV9ybz9xNUvndTB7TYlKgp7s4; Path=/; HttpOnly; SameSite=Lax, date: Sun, 20 Sep 2026 09:47:30 GMT, content-length: 84, etag: W/"54-sE02l73cr4dRIJSanYxwhuhm21c", content-type: application/json; charset=utf-8}
+<a id="__codelineno-1-4" name="__codelineno-1-4"></a>json response={action: init-session, status: 700, response: session started with type [json]}, type=_Map&lt;String, dynamic&gt;
+<a id="__codelineno-1-5" name="__codelineno-1-5"></a>success ---------------------------------------------
+<a id="__codelineno-1-6" name="__codelineno-1-6"></a>response={action: init-session, status: 700, response: session started with type [json]} _Map&lt;String, dynamic&gt;
+</code></pre></div></td></tr></table></div>
+<h3 id="522-script-dart_fetch_02">5.2.2. <span style="color: #1f4d78">script [dart_fetch_02]</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-2-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-2-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-2-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-2-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-2-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-2-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-2-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-2-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-2-10">10</a></span>
+<span class="normal"><a href="#__codelineno-2-11">11</a></span>
+<span class="normal"><a href="#__codelineno-2-12">12</a></span>
+<span class="normal"><a href="#__codelineno-2-13">13</a></span>
+<span class="normal"><a href="#__codelineno-2-14">14</a></span>
+<span class="normal"><a href="#__codelineno-2-15">15</a></span>
+<span class="normal"><a href="#__codelineno-2-16">16</a></span>
+<span class="normal"><a href="#__codelineno-2-17">17</a></span>
+<span class="normal"><a href="#__codelineno-2-18">18</a></span>
+<span class="normal"><a href="#__codelineno-2-19">19</a></span>
+<span class="normal"><a href="#__codelineno-2-20">20</a></span>
+<span class="normal"><a href="#__codelineno-2-21">21</a></span>
+<span class="normal"><a href="#__codelineno-2-22">22</a></span>
+<span class="normal"><a href="#__codelineno-2-23">23</a></span>
+<span class="normal"><a href="#__codelineno-2-24">24</a></span>
+<span class="normal"><a href="#__codelineno-2-25">25</a></span>
+<span class="normal"><a href="#__codelineno-2-26">26</a></span>
+<span class="normal"><a href="#__codelineno-2-27">27</a></span>
+<span class="normal"><a href="#__codelineno-2-28">28</a></span>
+<span class="normal"><a href="#__codelineno-2-29">29</a></span>
+<span class="normal"><a href="#__codelineno-2-30">30</a></span>
+<span class="normal"><a href="#__codelineno-2-31">31</a></span>
+<span class="normal"><a href="#__codelineno-2-32">32</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1">// dart_fetch_02.dart</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="c1">// Port van fetch-02.ts: "beknopte" versie van dart_fetch_01.dart, zonder de</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="c1">// tussentijdse weergaven.</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="k">import</span><span class="w"> </span><span class="s1">'dart:convert'</span><span class="p">;</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:http/http.dart'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">http</span><span class="p">;</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6"></a>
+<a id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="k">const</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">baseUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'http://localhost:3000/main.php'</span><span class="p">;</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8"></a>
+<a id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="c1">// sessie initialiseren</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">initSession</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-11" name="__codelineno-2-11"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">uri</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="n">baseUrl</span><span class="p">).</span><span class="n">replace</span><span class="p">(</span><span class="nl">queryParameters:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12"></a><span class="w">    </span><span class="s1">'action'</span><span class="o">:</span><span class="w"> </span><span class="s1">'init-session'</span><span class="p">,</span>
+<a id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="w">    </span><span class="s1">'type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'json'</span><span class="p">,</span>
+<a id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="w">  </span><span class="p">});</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="n">uri</span><span class="p">).</span><span class="n">timeout</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">));</span>
+<a id="__codelineno-2-16" name="__codelineno-2-16"></a><span class="w">  </span><span class="c1">// resultaat ontvangen in jSON</span>
+<a id="__codelineno-2-17" name="__codelineno-2-17"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">jsonDecode</span><span class="p">(</span><span class="n">response</span><span class="p">.</span><span class="n">body</span><span class="p">);</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="p">}</span>
+<a id="__codelineno-2-19" name="__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20"></a><span class="c1">// de functie main voert de asynchrone functie [initSession] uit</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-22" name="__codelineno-2-22"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-23" name="__codelineno-2-23"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"HTTP request to the server in progress "</span>
+<a id="__codelineno-2-24" name="__codelineno-2-24"></a><span class="w">        </span><span class="s2">"---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-2-25" name="__codelineno-2-25"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">initSession</span><span class="p">();</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"success ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-2-27" name="__codelineno-2-27"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">response</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-29" name="__codelineno-2-29"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-2-30" name="__codelineno-2-30"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error=</span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-2-31" name="__codelineno-2-31"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-2-32" name="__codelineno-2-32"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>Een beknopte versie van dart_fetch_01.dart, zonder de tussenliggende uitvoer—de structuur blijft dezelfde: [Uri] samenstellen, [http.get] aanroepen, JSON decoderen.</li>
+</ul>
+<p>Het resultaat van de uitvoering is als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span>
+<span class="normal"><a href="#__codelineno-3-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>HTTP request to the server in progress ---------------------------------------------
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>success ---------------------------------------------
+<a id="__codelineno-3-3" name="__codelineno-3-3"></a>response={action: init-session, status: 700, response: session started with type [json]}
+</code></pre></div></td></tr></table></div>
+<h3 id="523-script-dart_fetch_03">5.2.3. <span style="color: #1f4d78">script [dart_fetch_03]</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-4-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-4-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-4-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-4-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-4-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-4-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-4-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-4-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-4-10">10</a></span>
+<span class="normal"><a href="#__codelineno-4-11">11</a></span>
+<span class="normal"><a href="#__codelineno-4-12">12</a></span>
+<span class="normal"><a href="#__codelineno-4-13">13</a></span>
+<span class="normal"><a href="#__codelineno-4-14">14</a></span>
+<span class="normal"><a href="#__codelineno-4-15">15</a></span>
+<span class="normal"><a href="#__codelineno-4-16">16</a></span>
+<span class="normal"><a href="#__codelineno-4-17">17</a></span>
+<span class="normal"><a href="#__codelineno-4-18">18</a></span>
+<span class="normal"><a href="#__codelineno-4-19">19</a></span>
+<span class="normal"><a href="#__codelineno-4-20">20</a></span>
+<span class="normal"><a href="#__codelineno-4-21">21</a></span>
+<span class="normal"><a href="#__codelineno-4-22">22</a></span>
+<span class="normal"><a href="#__codelineno-4-23">23</a></span>
+<span class="normal"><a href="#__codelineno-4-24">24</a></span>
+<span class="normal"><a href="#__codelineno-4-25">25</a></span>
+<span class="normal"><a href="#__codelineno-4-26">26</a></span>
+<span class="normal"><a href="#__codelineno-4-27">27</a></span>
+<span class="normal"><a href="#__codelineno-4-28">28</a></span>
+<span class="normal"><a href="#__codelineno-4-29">29</a></span>
+<span class="normal"><a href="#__codelineno-4-30">30</a></span>
+<span class="normal"><a href="#__codelineno-4-31">31</a></span>
+<span class="normal"><a href="#__codelineno-4-32">32</a></span>
+<span class="normal"><a href="#__codelineno-4-33">33</a></span>
+<span class="normal"><a href="#__codelineno-4-34">34</a></span>
+<span class="normal"><a href="#__codelineno-4-35">35</a></span>
+<span class="normal"><a href="#__codelineno-4-36">36</a></span>
+<span class="normal"><a href="#__codelineno-4-37">37</a></span>
+<span class="normal"><a href="#__codelineno-4-38">38</a></span>
+<span class="normal"><a href="#__codelineno-4-39">39</a></span>
+<span class="normal"><a href="#__codelineno-4-40">40</a></span>
+<span class="normal"><a href="#__codelineno-4-41">41</a></span>
+<span class="normal"><a href="#__codelineno-4-42">42</a></span>
+<span class="normal"><a href="#__codelineno-4-43">43</a></span>
+<span class="normal"><a href="#__codelineno-4-44">44</a></span>
+<span class="normal"><a href="#__codelineno-4-45">45</a></span>
+<span class="normal"><a href="#__codelineno-4-46">46</a></span>
+<span class="normal"><a href="#__codelineno-4-47">47</a></span>
+<span class="normal"><a href="#__codelineno-4-48">48</a></span>
+<span class="normal"><a href="#__codelineno-4-49">49</a></span>
+<span class="normal"><a href="#__codelineno-4-50">50</a></span>
+<span class="normal"><a href="#__codelineno-4-51">51</a></span>
+<span class="normal"><a href="#__codelineno-4-52">52</a></span>
+<span class="normal"><a href="#__codelineno-4-53">53</a></span>
+<span class="normal"><a href="#__codelineno-4-54">54</a></span>
+<span class="normal"><a href="#__codelineno-4-55">55</a></span>
+<span class="normal"><a href="#__codelineno-4-56">56</a></span>
+<span class="normal"><a href="#__codelineno-4-57">57</a></span>
+<span class="normal"><a href="#__codelineno-4-58">58</a></span>
+<span class="normal"><a href="#__codelineno-4-59">59</a></span>
+<span class="normal"><a href="#__codelineno-4-60">60</a></span>
+<span class="normal"><a href="#__codelineno-4-61">61</a></span>
+<span class="normal"><a href="#__codelineno-4-62">62</a></span>
+<span class="normal"><a href="#__codelineno-4-63">63</a></span>
+<span class="normal"><a href="#__codelineno-4-64">64</a></span>
+<span class="normal"><a href="#__codelineno-4-65">65</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="c1">// dart_fetch_03.dart</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2"></a><span class="c1">// Port van fetch-03.ts: maximale wachttijd en handmatige annulering van een</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3"></a><span class="c1">// HTTP-verzoek.</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:http/http.dart'</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="n">http</span><span class="p">;</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5"></a>
+<a id="__codelineno-4-6" name="__codelineno-4-6"></a><span class="c1">// basis-URL van de server voor de belastingberekening (zie http/README, de</span>
+<a id="__codelineno-4-7" name="__codelineno-4-7"></a><span class="c1">// historische PHP-server van de oorspronkelijke cursus; hier richten we ons rechtstreeks op de</span>
+<a id="__codelineno-4-8" name="__codelineno-4-8"></a><span class="c1">// NestJS-server - zie het hoofdstuk "Installing a NestJS server")</span>
+<a id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="k">const</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">baseUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'http://localhost:3000/main.php'</span><span class="p">;</span>
+<a id="__codelineno-4-10" name="__codelineno-4-10"></a>
+<a id="__codelineno-4-11" name="__codelineno-4-11"></a><span class="c1">// voorbeeld 1: verzoek met een maximale wachttijd, dankzij [.timeout(...)]</span>
+<a id="__codelineno-4-12" name="__codelineno-4-12"></a><span class="c1">// (extensie van dart:async op elke Future - zie dart_fetch_01.dart)</span>
+<a id="__codelineno-4-13" name="__codelineno-4-13"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">requestWithMaximumDelay</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-14" name="__codelineno-4-14"></a><span class="w">  </span><span class="n">print</span><span class="p">(</span><span class="s2">"--- request with .timeout() ---"</span><span class="p">);</span>
+<a id="__codelineno-4-15" name="__codelineno-4-15"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-16" name="__codelineno-4-16"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">http</span>
+<a id="__codelineno-4-17" name="__codelineno-4-17"></a><span class="w">        </span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="n">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'</span><span class="si">$</span><span class="n">baseUrl</span><span class="s1">?action=init-session&amp;type=json'</span><span class="p">))</span>
+<a id="__codelineno-4-18" name="__codelineno-4-18"></a><span class="w">        </span><span class="c1">// na 2 seconden voltooit [.timeout] de Future met een fout,</span>
+<a id="__codelineno-4-19" name="__codelineno-4-19"></a><span class="w">        </span><span class="c1">// een [TimeoutException] - het Dart-equivalent van</span>
+<a id="__codelineno-4-20" name="__codelineno-4-20"></a><span class="w">        </span><span class="c1">// AbortSignal.timeout() van fetch</span>
+<a id="__codelineno-4-21" name="__codelineno-4-21"></a><span class="w">        </span><span class="p">.</span><span class="n">timeout</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">));</span>
+<a id="__codelineno-4-22" name="__codelineno-4-22"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response = </span><span class="si">${</span><span class="n">response</span><span class="p">.</span><span class="n">body</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-4-23" name="__codelineno-4-23"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-24" name="__codelineno-4-24"></a><span class="w">    </span><span class="c1">// als de server niet bestaat (waarschijnlijk in deze oefening), of als</span>
+<a id="__codelineno-4-25" name="__codelineno-4-25"></a><span class="w">    </span><span class="c1">// de wachttijd wordt overschreden, is [error] afhankelijk van het geval een [TimeoutException] of een</span>
+<a id="__codelineno-4-26" name="__codelineno-4-26"></a><span class="w">    </span><span class="c1">// [SocketException]/[ClientException]</span>
+<a id="__codelineno-4-27" name="__codelineno-4-27"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error.runtimeType = </span><span class="si">${</span><span class="n">error</span><span class="p">.</span><span class="n">runtimeType</span><span class="si">}</span><span class="s2">, message = </span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-4-28" name="__codelineno-4-28"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-29" name="__codelineno-4-29"></a><span class="p">}</span>
+<a id="__codelineno-4-30" name="__codelineno-4-30"></a>
+<a id="__codelineno-4-31" name="__codelineno-4-31"></a><span class="c1">// voorbeeld 2: handmatige annulering van een verzoek, bijvoorbeeld omdat</span>
+<a id="__codelineno-4-32" name="__codelineno-4-32"></a><span class="c1">// de gebruiker zich bedenkt (bijv.: hij typt opnieuw in een</span>
+<a id="__codelineno-4-33" name="__codelineno-4-33"></a><span class="c1">// zoekveld).</span>
+<a id="__codelineno-4-34" name="__codelineno-4-34"></a><span class="c1">//</span>
+<a id="__codelineno-4-35" name="__codelineno-4-35"></a><span class="c1">// [WARNING, fundamental difference with TypeScript] het pakket [http] heeft geen</span>
+<a id="__codelineno-4-36" name="__codelineno-4-36"></a><span class="c1">// annuleringssignaal PER VERZOEK, zoals AbortSignal van fetch: de</span>
+<a id="__codelineno-4-37" name="__codelineno-4-37"></a><span class="c1">// enige manier om te annuleren is de CLIENT TE SLUITEN (http.Client.close()) als</span>
+<a id="__codelineno-4-38" name="__codelineno-4-38"></a><span class="c1">// geheel, waardoor ALLE lopende verzoeken van deze client worden geannuleerd - u</span>
+<a id="__codelineno-4-39" name="__codelineno-4-39"></a><span class="c1">// moet dus een client maken die SPECIFIEK is bedoeld voor het verzoek dat u apart wilt kunnen annuleren,</span>
+<a id="__codelineno-4-40" name="__codelineno-4-40"></a><span class="c1">// in plaats van een client die door de hele applicatie wordt gedeeld.</span>
+<a id="__codelineno-4-41" name="__codelineno-4-41"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">manuallyCancellableRequest</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-42" name="__codelineno-4-42"></a><span class="w">  </span><span class="n">print</span><span class="p">(</span><span class="s2">"--- request cancelled manually ---"</span><span class="p">);</span>
+<a id="__codelineno-4-43" name="__codelineno-4-43"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">http</span><span class="p">.</span><span class="n">Client</span><span class="p">();</span>
+<a id="__codelineno-4-44" name="__codelineno-4-44"></a>
+<a id="__codelineno-4-45" name="__codelineno-4-45"></a><span class="w">  </span><span class="c1">// we plannen een "zakelijke" annulering na 10 ms (in een echte</span>
+<a id="__codelineno-4-46" name="__codelineno-4-46"></a><span class="w">  </span><span class="c1">// applicatie zou dit bijvoorbeeld een klik op een knop "annuleren" zijn)</span>
+<a id="__codelineno-4-47" name="__codelineno-4-47"></a><span class="w">  </span><span class="n">Future</span><span class="p">.</span><span class="n">delayed</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">milliseconds:</span><span class="w"> </span><span class="m">10</span><span class="p">),</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-48" name="__codelineno-4-48"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"manual cancellation triggered"</span><span class="p">);</span>
+<a id="__codelineno-4-49" name="__codelineno-4-49"></a><span class="w">    </span><span class="n">client</span><span class="p">.</span><span class="n">close</span><span class="p">();</span>
+<a id="__codelineno-4-50" name="__codelineno-4-50"></a><span class="w">  </span><span class="p">});</span>
+<a id="__codelineno-4-51" name="__codelineno-4-51"></a>
+<a id="__codelineno-4-52" name="__codelineno-4-52"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-53" name="__codelineno-4-53"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="n">Uri</span><span class="p">.</span><span class="n">parse</span><span class="p">(</span><span class="s1">'</span><span class="si">$</span><span class="n">baseUrl</span><span class="s1">?action=init-session&amp;type=json'</span><span class="p">));</span>
+<a id="__codelineno-4-54" name="__codelineno-4-54"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response = </span><span class="si">${</span><span class="n">response</span><span class="p">.</span><span class="n">body</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-4-55" name="__codelineno-4-55"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-56" name="__codelineno-4-56"></a><span class="w">    </span><span class="c1">// het sluiten van de client tijdens een lopend verzoek laat dit mislukken met</span>
+<a id="__codelineno-4-57" name="__codelineno-4-57"></a><span class="w">    </span><span class="c1">// een [ClientException]</span>
+<a id="__codelineno-4-58" name="__codelineno-4-58"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error.runtimeType = </span><span class="si">${</span><span class="n">error</span><span class="p">.</span><span class="n">runtimeType</span><span class="si">}</span><span class="s2">, message = </span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-4-59" name="__codelineno-4-59"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-4-60" name="__codelineno-4-60"></a><span class="p">}</span>
+<a id="__codelineno-4-61" name="__codelineno-4-61"></a>
+<a id="__codelineno-4-62" name="__codelineno-4-62"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-4-63" name="__codelineno-4-63"></a><span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">requestWithMaximumDelay</span><span class="p">();</span>
+<a id="__codelineno-4-64" name="__codelineno-4-64"></a><span class="w">  </span><span class="kd">await</span><span class="w"> </span><span class="n">manuallyCancellableRequest</span><span class="p">();</span>
+<a id="__codelineno-4-65" name="__codelineno-4-65"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>Regel 21: [.timeout(const Duration(seconds: 2))] laat de [Future] die de tijdslimiet overschrijdt eindigen met een [TimeoutException] - het Dart-equivalent van [AbortSignal.timeout()] voor [fetch].</li>
+<li>Regel 35: [WARNING, key difference]—het pakket [http] heeft GEEN annuleringssignaal PER VERZOEK zoals [AbortController] voor [fetch]: de enige manier om te annuleren is de HELE CLIENT SLUITEN ([http.Client.close()]), waarmee ALLE hangende verzoeken van die client worden geannuleerd—daarom moet u een APARTE client aanmaken voor het verzoek dat u afzonderlijk wilt kunnen annuleren.</li>
+</ul>
+<p>Het resultaat van de uitvoering is als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1">1</a></span>
+<span class="normal"><a href="#__codelineno-5-2">2</a></span>
+<span class="normal"><a href="#__codelineno-5-3">3</a></span>
+<span class="normal"><a href="#__codelineno-5-4">4</a></span>
+<span class="normal"><a href="#__codelineno-5-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a>--- request with .timeout() ---
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a>response = {"action":"init-session","status":700,"response":"session started with type [json]"}
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a>--- request cancelled manually ---
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a>response = {"action":"init-session","status":700,"response":"session started with type [json]"}
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>manual cancellation triggered
+</code></pre></div></td></tr></table></div>
+<h3 id="524-script-dart_dio_01">5.2.4. <span style="color: #1f4d78">script [dart_dio_01]</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-6-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-6-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-6-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-6-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-6-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-6-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-6-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-6-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-6-10">10</a></span>
+<span class="normal"><a href="#__codelineno-6-11">11</a></span>
+<span class="normal"><a href="#__codelineno-6-12">12</a></span>
+<span class="normal"><a href="#__codelineno-6-13">13</a></span>
+<span class="normal"><a href="#__codelineno-6-14">14</a></span>
+<span class="normal"><a href="#__codelineno-6-15">15</a></span>
+<span class="normal"><a href="#__codelineno-6-16">16</a></span>
+<span class="normal"><a href="#__codelineno-6-17">17</a></span>
+<span class="normal"><a href="#__codelineno-6-18">18</a></span>
+<span class="normal"><a href="#__codelineno-6-19">19</a></span>
+<span class="normal"><a href="#__codelineno-6-20">20</a></span>
+<span class="normal"><a href="#__codelineno-6-21">21</a></span>
+<span class="normal"><a href="#__codelineno-6-22">22</a></span>
+<span class="normal"><a href="#__codelineno-6-23">23</a></span>
+<span class="normal"><a href="#__codelineno-6-24">24</a></span>
+<span class="normal"><a href="#__codelineno-6-25">25</a></span>
+<span class="normal"><a href="#__codelineno-6-26">26</a></span>
+<span class="normal"><a href="#__codelineno-6-27">27</a></span>
+<span class="normal"><a href="#__codelineno-6-28">28</a></span>
+<span class="normal"><a href="#__codelineno-6-29">29</a></span>
+<span class="normal"><a href="#__codelineno-6-30">30</a></span>
+<span class="normal"><a href="#__codelineno-6-31">31</a></span>
+<span class="normal"><a href="#__codelineno-6-32">32</a></span>
+<span class="normal"><a href="#__codelineno-6-33">33</a></span>
+<span class="normal"><a href="#__codelineno-6-34">34</a></span>
+<span class="normal"><a href="#__codelineno-6-35">35</a></span>
+<span class="normal"><a href="#__codelineno-6-36">36</a></span>
+<span class="normal"><a href="#__codelineno-6-37">37</a></span>
+<span class="normal"><a href="#__codelineno-6-38">38</a></span>
+<span class="normal"><a href="#__codelineno-6-39">39</a></span>
+<span class="normal"><a href="#__codelineno-6-40">40</a></span>
+<span class="normal"><a href="#__codelineno-6-41">41</a></span>
+<span class="normal"><a href="#__codelineno-6-42">42</a></span>
+<span class="normal"><a href="#__codelineno-6-43">43</a></span>
+<span class="normal"><a href="#__codelineno-6-44">44</a></span>
+<span class="normal"><a href="#__codelineno-6-45">45</a></span>
+<span class="normal"><a href="#__codelineno-6-46">46</a></span>
+<span class="normal"><a href="#__codelineno-6-47">47</a></span>
+<span class="normal"><a href="#__codelineno-6-48">48</a></span>
+<span class="normal"><a href="#__codelineno-6-49">49</a></span>
+<span class="normal"><a href="#__codelineno-6-50">50</a></span>
+<span class="normal"><a href="#__codelineno-6-51">51</a></span>
+<span class="normal"><a href="#__codelineno-6-52">52</a></span>
+<span class="normal"><a href="#__codelineno-6-53">53</a></span>
+<span class="normal"><a href="#__codelineno-6-54">54</a></span>
+<span class="normal"><a href="#__codelineno-6-55">55</a></span>
+<span class="normal"><a href="#__codelineno-6-56">56</a></span>
+<span class="normal"><a href="#__codelineno-6-57">57</a></span>
+<span class="normal"><a href="#__codelineno-6-58">58</a></span>
+<span class="normal"><a href="#__codelineno-6-59">59</a></span>
+<span class="normal"><a href="#__codelineno-6-60">60</a></span>
+<span class="normal"><a href="#__codelineno-6-61">61</a></span>
+<span class="normal"><a href="#__codelineno-6-62">62</a></span>
+<span class="normal"><a href="#__codelineno-6-63">63</a></span>
+<span class="normal"><a href="#__codelineno-6-64">64</a></span>
+<span class="normal"><a href="#__codelineno-6-65">65</a></span>
+<span class="normal"><a href="#__codelineno-6-66">66</a></span>
+<span class="normal"><a href="#__codelineno-6-67">67</a></span>
+<span class="normal"><a href="#__codelineno-6-68">68</a></span>
+<span class="normal"><a href="#__codelineno-6-69">69</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1">// dart_dio_01.dart</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="c1">// Port van axios-01.ts en axios-02.ts.</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="c1">// Keuze van HTTP-hulpmiddelen in Dart: het pakket [dio] (pub.dev/packages/dio)</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="c1">// speelt de rol van [axios] - een globale configuratie (baseUrl, timeout),</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="c1">// interceptors, uitgebreide foutafhandeling (error.response, zoals</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="c1">// axios): alles wat het pakket [http], dat dichter bij fetch staat, aan de</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7"></a><span class="c1">// aanroepende code overlaat (zie dart_fetch_01.dart).</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:dio/dio.dart'</span><span class="p">;</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9"></a>
+<a id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="c1">// een Dio-instantie die eenmalig is geconfigureerd en door alle</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11"></a><span class="c1">// aanroepen wordt hergebruikt - precies de rol van "axios.defaults" in TypeScript</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12"></a><span class="kd">final</span><span class="w"> </span><span class="n">Dio</span><span class="w"> </span><span class="n">dio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dio</span><span class="p">(</span><span class="n">BaseOptions</span><span class="p">(</span>
+<a id="__codelineno-6-13" name="__codelineno-6-13"></a><span class="w">  </span><span class="nl">baseUrl:</span><span class="w"> </span><span class="s1">'http://localhost:3000/'</span><span class="p">,</span>
+<a id="__codelineno-6-14" name="__codelineno-6-14"></a><span class="w">  </span><span class="nl">connectTimeout:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-6-15" name="__codelineno-6-15"></a><span class="w">  </span><span class="nl">receiveTimeout:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="p">));</span>
+<a id="__codelineno-6-17" name="__codelineno-6-17"></a>
+<a id="__codelineno-6-18" name="__codelineno-6-18"></a><span class="c1">// sessie initialiseren</span>
+<a id="__codelineno-6-19" name="__codelineno-6-19"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">initSession</span><span class="p">({</span><span class="kd">required</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">type</span><span class="p">})</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-20" name="__codelineno-6-20"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-21" name="__codelineno-6-21"></a><span class="w">    </span><span class="c1">// asynchroon verzoek - dio.get() accepteert rechtstreeks</span>
+<a id="__codelineno-6-22" name="__codelineno-6-22"></a><span class="w">    </span><span class="c1">// queryParameters, zoals axios.request({params: ...})</span>
+<a id="__codelineno-6-23" name="__codelineno-6-23"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">dio</span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="s1">'main.php'</span><span class="p">,</span><span class="w"> </span><span class="nl">queryParameters:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-24" name="__codelineno-6-24"></a><span class="w">      </span><span class="s1">'action'</span><span class="o">:</span><span class="w"> </span><span class="s1">'init-session'</span><span class="p">,</span>
+<a id="__codelineno-6-25" name="__codelineno-6-25"></a><span class="w">      </span><span class="s1">'type'</span><span class="o">:</span><span class="w"> </span><span class="n">type</span><span class="p">,</span>
+<a id="__codelineno-6-26" name="__codelineno-6-26"></a><span class="w">    </span><span class="p">});</span>
+<a id="__codelineno-6-27" name="__codelineno-6-27"></a><span class="w">    </span><span class="c1">// het antwoord van de server zit in [response.data] (door Dio al gedecodeerd naar</span>
+<a id="__codelineno-6-28" name="__codelineno-6-28"></a><span class="w">    </span><span class="c1">// Map/List als het Content-Type JSON is), precies zoals</span>
+<a id="__codelineno-6-29" name="__codelineno-6-29"></a><span class="w">    </span><span class="c1">// response.data in axios</span>
+<a id="__codelineno-6-30" name="__codelineno-6-30"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-6-31" name="__codelineno-6-31"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="kd">on</span><span class="w"> </span><span class="n">DioException</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-32" name="__codelineno-6-32"></a><span class="w">    </span><span class="c1">// de parameter [error] is een [DioException] - we tonen hem om</span>
+<a id="__codelineno-6-33" name="__codelineno-6-33"></a><span class="w">    </span><span class="c1">// de structuur te zien (equivalent van de uitgecommentarieerde "console.log(axios error)"</span>
+<a id="__codelineno-6-34" name="__codelineno-6-34"></a><span class="w">    </span><span class="c1">// in axios-01.ts)</span>
+<a id="__codelineno-6-35" name="__codelineno-6-35"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">.</span><span class="n">response</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-36" name="__codelineno-6-36"></a><span class="w">      </span><span class="c1">// de server meldde een fout in de HTTP-status maar</span>
+<a id="__codelineno-6-37" name="__codelineno-6-37"></a><span class="w">      </span><span class="c1">// stuurde ook een antwoord: dat staat in [error.response!.data],</span>
+<a id="__codelineno-6-38" name="__codelineno-6-38"></a><span class="w">      </span><span class="c1">// precies zoals [error.response.data] in axios</span>
+<a id="__codelineno-6-39" name="__codelineno-6-39"></a><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">response</span><span class="o">!</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-6-40" name="__codelineno-6-40"></a><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-41" name="__codelineno-6-41"></a><span class="w">      </span><span class="c1">// helemaal geen antwoord (netwerk onbereikbaar, time-out...) - we</span>
+<a id="__codelineno-6-42" name="__codelineno-6-42"></a><span class="w">      </span><span class="c1">// werpen de fout opnieuw</span>
+<a id="__codelineno-6-43" name="__codelineno-6-43"></a><span class="w">      </span><span class="k">rethrow</span><span class="p">;</span>
+<a id="__codelineno-6-44" name="__codelineno-6-44"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-6-45" name="__codelineno-6-45"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-46" name="__codelineno-6-46"></a><span class="p">}</span>
+<a id="__codelineno-6-47" name="__codelineno-6-47"></a>
+<a id="__codelineno-6-48" name="__codelineno-6-48"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-49" name="__codelineno-6-49"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-50" name="__codelineno-6-50"></a><span class="w">    </span><span class="c1">// 1e poging, bewust ongeldig (type='x' in plaats van 'json'),</span>
+<a id="__codelineno-6-51" name="__codelineno-6-51"></a><span class="w">    </span><span class="c1">// om te zien hoe de server - en daarna dio - de fout melden:</span>
+<a id="__codelineno-6-52" name="__codelineno-6-52"></a><span class="w">    </span><span class="c1">// de server antwoordt nog steeds (met een zakelijke foutstatus), dus</span>
+<a id="__codelineno-6-53" name="__codelineno-6-53"></a><span class="w">    </span><span class="c1">// error.response.data is wel degelijk gevuld, zoals in axios-01.ts</span>
+<a id="__codelineno-6-54" name="__codelineno-6-54"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"HTTP request (invalid type) to the server in progress "</span>
+<a id="__codelineno-6-55" name="__codelineno-6-55"></a><span class="w">        </span><span class="s2">"---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-6-56" name="__codelineno-6-56"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">invalidResponse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">initSession</span><span class="p">(</span><span class="nl">type:</span><span class="w"> </span><span class="s1">'x'</span><span class="p">);</span>
+<a id="__codelineno-6-57" name="__codelineno-6-57"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">invalidResponse</span><span class="s2"> </span><span class="si">${</span><span class="n">invalidResponse</span><span class="p">.</span><span class="n">runtimeType</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-6-58" name="__codelineno-6-58"></a>
+<a id="__codelineno-6-59" name="__codelineno-6-59"></a><span class="w">    </span><span class="c1">// 2e poging, gecorrigeerd (type='json'), zoals axios-02.ts</span>
+<a id="__codelineno-6-60" name="__codelineno-6-60"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"HTTP request (corrected type) to the server in progress "</span>
+<a id="__codelineno-6-61" name="__codelineno-6-61"></a><span class="w">        </span><span class="s2">"---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-6-62" name="__codelineno-6-62"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">initSession</span><span class="p">(</span><span class="nl">type:</span><span class="w"> </span><span class="s1">'json'</span><span class="p">);</span>
+<a id="__codelineno-6-63" name="__codelineno-6-63"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"success ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-6-64" name="__codelineno-6-64"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">response</span><span class="s2"> </span><span class="si">${</span><span class="n">response</span><span class="p">.</span><span class="n">runtimeType</span><span class="si">}</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-6-65" name="__codelineno-6-65"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-66" name="__codelineno-6-66"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-6-67" name="__codelineno-6-67"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error=</span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-6-68" name="__codelineno-6-68"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-6-69" name="__codelineno-6-69"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>Regels 12–15: [Dio(BaseOptions(baseUrl: ..., connectTimeout: ..., receiveTimeout: ...))]: een [Dio]-instantie die eenmalig is geconfigureerd en door alle aanroepen wordt hergebruikt—precies de rol van [axios.defaults] in TypeScript.</li>
+<li>[response.data]: het antwoord van de server, dat door Dio al is GEDECODEERD naar [Map]/[List] als [Content-Type] JSON is, precies zoals [response.data] in axios.</li>
+<li>Regels 30–31: [on DioException catch (error) { if (error.response != null) ... }]: hetzelfde onderscheid als [error.response] in Axios tussen een fout MET een serverantwoord (bedrijfsfoutstatus) en een fout ZONDER antwoord (netwerk onbereikbaar, time-out).</li>
+</ul>
+<p>Het resultaat van de uitvoering is als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1">1</a></span>
+<span class="normal"><a href="#__codelineno-7-2">2</a></span>
+<span class="normal"><a href="#__codelineno-7-3">3</a></span>
+<span class="normal"><a href="#__codelineno-7-4">4</a></span>
+<span class="normal"><a href="#__codelineno-7-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a>HTTP request (invalid type) to the server in progress ---------------------------------------------
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a>response={action: init-session, status: 703, response: invalid parameter type=[x]} _Map&lt;String, dynamic&gt;
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>HTTP request (corrected type) to the server in progress ---------------------------------------------
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>success ---------------------------------------------
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a>response={action: init-session, status: 700, response: session started with type [json]} _Map&lt;String, dynamic&gt;
+</code></pre></div></td></tr></table></div>
+<h3 id="525-script-dart_dio_02">5.2.5. <span style="color: #1f4d78">script [dart_dio_02]</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-8-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-8-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-8-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-8-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-8-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-8-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-8-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-8-10">10</a></span>
+<span class="normal"><a href="#__codelineno-8-11">11</a></span>
+<span class="normal"><a href="#__codelineno-8-12">12</a></span>
+<span class="normal"><a href="#__codelineno-8-13">13</a></span>
+<span class="normal"><a href="#__codelineno-8-14">14</a></span>
+<span class="normal"><a href="#__codelineno-8-15">15</a></span>
+<span class="normal"><a href="#__codelineno-8-16">16</a></span>
+<span class="normal"><a href="#__codelineno-8-17">17</a></span>
+<span class="normal"><a href="#__codelineno-8-18">18</a></span>
+<span class="normal"><a href="#__codelineno-8-19">19</a></span>
+<span class="normal"><a href="#__codelineno-8-20">20</a></span>
+<span class="normal"><a href="#__codelineno-8-21">21</a></span>
+<span class="normal"><a href="#__codelineno-8-22">22</a></span>
+<span class="normal"><a href="#__codelineno-8-23">23</a></span>
+<span class="normal"><a href="#__codelineno-8-24">24</a></span>
+<span class="normal"><a href="#__codelineno-8-25">25</a></span>
+<span class="normal"><a href="#__codelineno-8-26">26</a></span>
+<span class="normal"><a href="#__codelineno-8-27">27</a></span>
+<span class="normal"><a href="#__codelineno-8-28">28</a></span>
+<span class="normal"><a href="#__codelineno-8-29">29</a></span>
+<span class="normal"><a href="#__codelineno-8-30">30</a></span>
+<span class="normal"><a href="#__codelineno-8-31">31</a></span>
+<span class="normal"><a href="#__codelineno-8-32">32</a></span>
+<span class="normal"><a href="#__codelineno-8-33">33</a></span>
+<span class="normal"><a href="#__codelineno-8-34">34</a></span>
+<span class="normal"><a href="#__codelineno-8-35">35</a></span>
+<span class="normal"><a href="#__codelineno-8-36">36</a></span>
+<span class="normal"><a href="#__codelineno-8-37">37</a></span>
+<span class="normal"><a href="#__codelineno-8-38">38</a></span>
+<span class="normal"><a href="#__codelineno-8-39">39</a></span>
+<span class="normal"><a href="#__codelineno-8-40">40</a></span>
+<span class="normal"><a href="#__codelineno-8-41">41</a></span>
+<span class="normal"><a href="#__codelineno-8-42">42</a></span>
+<span class="normal"><a href="#__codelineno-8-43">43</a></span>
+<span class="normal"><a href="#__codelineno-8-44">44</a></span>
+<span class="normal"><a href="#__codelineno-8-45">45</a></span>
+<span class="normal"><a href="#__codelineno-8-46">46</a></span>
+<span class="normal"><a href="#__codelineno-8-47">47</a></span>
+<span class="normal"><a href="#__codelineno-8-48">48</a></span>
+<span class="normal"><a href="#__codelineno-8-49">49</a></span>
+<span class="normal"><a href="#__codelineno-8-50">50</a></span>
+<span class="normal"><a href="#__codelineno-8-51">51</a></span>
+<span class="normal"><a href="#__codelineno-8-52">52</a></span>
+<span class="normal"><a href="#__codelineno-8-53">53</a></span>
+<span class="normal"><a href="#__codelineno-8-54">54</a></span>
+<span class="normal"><a href="#__codelineno-8-55">55</a></span>
+<span class="normal"><a href="#__codelineno-8-56">56</a></span>
+<span class="normal"><a href="#__codelineno-8-57">57</a></span>
+<span class="normal"><a href="#__codelineno-8-58">58</a></span>
+<span class="normal"><a href="#__codelineno-8-59">59</a></span>
+<span class="normal"><a href="#__codelineno-8-60">60</a></span>
+<span class="normal"><a href="#__codelineno-8-61">61</a></span>
+<span class="normal"><a href="#__codelineno-8-62">62</a></span>
+<span class="normal"><a href="#__codelineno-8-63">63</a></span>
+<span class="normal"><a href="#__codelineno-8-64">64</a></span>
+<span class="normal"><a href="#__codelineno-8-65">65</a></span>
+<span class="normal"><a href="#__codelineno-8-66">66</a></span>
+<span class="normal"><a href="#__codelineno-8-67">67</a></span>
+<span class="normal"><a href="#__codelineno-8-68">68</a></span>
+<span class="normal"><a href="#__codelineno-8-69">69</a></span>
+<span class="normal"><a href="#__codelineno-8-70">70</a></span>
+<span class="normal"><a href="#__codelineno-8-71">71</a></span>
+<span class="normal"><a href="#__codelineno-8-72">72</a></span>
+<span class="normal"><a href="#__codelineno-8-73">73</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1">// dart_dio_02.dart</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="c1">// Port van axios-03.ts: twee HTTP-verzoeken na elkaar - init-session, daarna</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="c1">// authenticate-user (een POST met een body gecodeerd als</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="c1">// x-www-form-urlencoded).</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:dio/dio.dart'</span><span class="p">;</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6"></a>
+<a id="__codelineno-8-7" name="__codelineno-8-7"></a><span class="kd">final</span><span class="w"> </span><span class="n">Dio</span><span class="w"> </span><span class="n">dio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dio</span><span class="p">(</span><span class="n">BaseOptions</span><span class="p">(</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8"></a><span class="w">  </span><span class="nl">baseUrl:</span><span class="w"> </span><span class="s1">'http://localhost:3000/'</span><span class="p">,</span>
+<a id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="w">  </span><span class="nl">connectTimeout:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="w">  </span><span class="nl">receiveTimeout:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-8-11" name="__codelineno-8-11"></a><span class="p">));</span>
+<a id="__codelineno-8-12" name="__codelineno-8-12"></a>
+<a id="__codelineno-8-13" name="__codelineno-8-13"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">initSession</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-15" name="__codelineno-8-15"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">dio</span><span class="p">.</span><span class="kd">get</span><span class="p">(</span><span class="s1">'main.php'</span><span class="p">,</span><span class="w"> </span><span class="nl">queryParameters:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="w">      </span><span class="s1">'action'</span><span class="o">:</span><span class="w"> </span><span class="s1">'init-session'</span><span class="p">,</span>
+<a id="__codelineno-8-17" name="__codelineno-8-17"></a><span class="w">      </span><span class="s1">'type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'json'</span><span class="p">,</span>
+<a id="__codelineno-8-18" name="__codelineno-8-18"></a><span class="w">    </span><span class="p">});</span>
+<a id="__codelineno-8-19" name="__codelineno-8-19"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-8-20" name="__codelineno-8-20"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="kd">on</span><span class="w"> </span><span class="n">DioException</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-21" name="__codelineno-8-21"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">.</span><span class="n">response</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-22" name="__codelineno-8-22"></a><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">response</span><span class="o">!</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-8-23" name="__codelineno-8-23"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-24" name="__codelineno-8-24"></a><span class="w">    </span><span class="k">rethrow</span><span class="p">;</span>
+<a id="__codelineno-8-25" name="__codelineno-8-25"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-8-26" name="__codelineno-8-26"></a><span class="p">}</span>
+<a id="__codelineno-8-27" name="__codelineno-8-27"></a>
+<a id="__codelineno-8-28" name="__codelineno-8-28"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">authenticateUser</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">password</span><span class="p">)</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-29" name="__codelineno-8-29"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-30" name="__codelineno-8-30"></a><span class="w">    </span><span class="c1">// POST-verzoek met een body in x-www-form-urlencoded - Dio codeert een Map automatisch als x-www-form-urlencoded</span>
+<a id="__codelineno-8-31" name="__codelineno-8-31"></a><span class="w">    </span><span class="c1">// als het</span>
+<a id="__codelineno-8-32" name="__codelineno-8-32"></a><span class="w">    </span><span class="c1">// Content-Type is opgegeven in de [Options], precies zoals qs.stringify(...)</span>
+<a id="__codelineno-8-33" name="__codelineno-8-33"></a><span class="w">    </span><span class="c1">// + de handmatige header van axios-03.ts</span>
+<a id="__codelineno-8-34" name="__codelineno-8-34"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">dio</span><span class="p">.</span><span class="n">post</span><span class="p">(</span>
+<a id="__codelineno-8-35" name="__codelineno-8-35"></a><span class="w">      </span><span class="s1">'main.php'</span><span class="p">,</span>
+<a id="__codelineno-8-36" name="__codelineno-8-36"></a><span class="w">      </span><span class="nl">queryParameters:</span><span class="w"> </span><span class="p">{</span><span class="s1">'action'</span><span class="o">:</span><span class="w"> </span><span class="s1">'authenticate-user'</span><span class="p">},</span>
+<a id="__codelineno-8-37" name="__codelineno-8-37"></a><span class="w">      </span><span class="nl">data:</span><span class="w"> </span><span class="p">{</span><span class="s1">'user'</span><span class="o">:</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="s1">'password'</span><span class="o">:</span><span class="w"> </span><span class="n">password</span><span class="p">},</span>
+<a id="__codelineno-8-38" name="__codelineno-8-38"></a><span class="w">      </span><span class="nl">options:</span><span class="w"> </span><span class="n">Options</span><span class="p">(</span><span class="nl">contentType:</span><span class="w"> </span><span class="n">Headers</span><span class="p">.</span><span class="n">formUrlEncodedContentType</span><span class="p">),</span>
+<a id="__codelineno-8-39" name="__codelineno-8-39"></a><span class="w">    </span><span class="p">);</span>
+<a id="__codelineno-8-40" name="__codelineno-8-40"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-8-41" name="__codelineno-8-41"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="kd">on</span><span class="w"> </span><span class="n">DioException</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-42" name="__codelineno-8-42"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">.</span><span class="n">response</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-43" name="__codelineno-8-43"></a><span class="w">      </span><span class="k">return</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">response</span><span class="o">!</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-8-44" name="__codelineno-8-44"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-8-45" name="__codelineno-8-45"></a><span class="w">    </span><span class="k">rethrow</span><span class="p">;</span>
+<a id="__codelineno-8-46" name="__codelineno-8-46"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-8-47" name="__codelineno-8-47"></a><span class="p">}</span>
+<a id="__codelineno-8-48" name="__codelineno-8-48"></a>
+<a id="__codelineno-8-49" name="__codelineno-8-49"></a><span class="c1">// de functie main voert de asynchrone functies een voor een uit</span>
+<a id="__codelineno-8-50" name="__codelineno-8-50"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-51" name="__codelineno-8-51"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-52" name="__codelineno-8-52"></a><span class="w">    </span><span class="c1">// init-session</span>
+<a id="__codelineno-8-53" name="__codelineno-8-53"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"init-session action in progress "</span>
+<a id="__codelineno-8-54" name="__codelineno-8-54"></a><span class="w">        </span><span class="s2">"---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-8-55" name="__codelineno-8-55"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">initSession</span><span class="p">();</span>
+<a id="__codelineno-8-56" name="__codelineno-8-56"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"success ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-8-57" name="__codelineno-8-57"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">response1</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-8-58" name="__codelineno-8-58"></a><span class="w">    </span><span class="c1">// authenticate-user - [NOTE, as in the original TypeScript</span>
+<a id="__codelineno-8-59" name="__codelineno-8-59"></a><span class="w">    </span><span class="c1">// course] deze aanroep begint met een nieuw HTTP-verzoek, ZONDER</span>
+<a id="__codelineno-8-60" name="__codelineno-8-60"></a><span class="w">    </span><span class="c1">// automatisch de sessiecookie te delen die de server in</span>
+<a id="__codelineno-8-61" name="__codelineno-8-61"></a><span class="w">    </span><span class="c1">// de vorige stap heeft gezet (noch Dio noch axios doen dat automatisch aan de</span>
+<a id="__codelineno-8-62" name="__codelineno-8-62"></a><span class="w">    </span><span class="c1">// kant van Node/Dart): het handmatig bijhouden van de sessiecookie is precies het</span>
+<a id="__codelineno-8-63" name="__codelineno-8-63"></a><span class="w">    </span><span class="c1">// onderwerp van dart_dio_03.dart, dat axios-04.ts porteert.</span>
+<a id="__codelineno-8-64" name="__codelineno-8-64"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"authenticate-user action in progress "</span>
+<a id="__codelineno-8-65" name="__codelineno-8-65"></a><span class="w">        </span><span class="s2">"---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-8-66" name="__codelineno-8-66"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">authenticateUser</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span><span class="w"> </span><span class="s1">'admin'</span><span class="p">);</span>
+<a id="__codelineno-8-67" name="__codelineno-8-67"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"success ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-8-68" name="__codelineno-8-68"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">response2</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-8-69" name="__codelineno-8-69"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-70" name="__codelineno-8-70"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error ---------------------------------------------"</span><span class="p">);</span>
+<a id="__codelineno-8-71" name="__codelineno-8-71"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error=</span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-8-72" name="__codelineno-8-72"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-8-73" name="__codelineno-8-73"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>Regel 38: [Options(contentType: Headers.formUrlEncodedContentType)]: Dio codeert de aan [data] doorgegeven [Map] automatisch naar [x-www-form-urlencoded] zodra dit [Content-Type] is opgegeven - het equivalent van [qs.stringify(...)] gecombineerd met de handmatige Axios-header.</li>
+<li>Deze aanroep is een nieuw HTTP-verzoek dat de sessiecookie die de server in de vorige stap heeft ingesteld NIET automatisch deelt—noch Dio noch axios doet dit automatisch aan de Dart-/Node-kant: de handmatige bijhouding van cookies is het onderwerp van het volgende script.</li>
+</ul>
+<p>Het resultaat van de uitvoering is als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span>
+<span class="normal"><a href="#__codelineno-9-4">4</a></span>
+<span class="normal"><a href="#__codelineno-9-5">5</a></span>
+<span class="normal"><a href="#__codelineno-9-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>init-session action in progress ---------------------------------------------
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>success ---------------------------------------------
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>response={action: init-session, status: 700, response: session started with type [json]}
+<a id="__codelineno-9-4" name="__codelineno-9-4"></a>authenticate-user action in progress ---------------------------------------------
+<a id="__codelineno-9-5" name="__codelineno-9-5"></a>success ---------------------------------------------
+<a id="__codelineno-9-6" name="__codelineno-9-6"></a>response={action: authenticate-user, status: 103, response: [no session in progress. Start with action [init-session]]}
+</code></pre></div></td></tr></table></div>
+<h3 id="526-script-dart_dio_03">5.2.6. <span style="color: #1f4d78">script [dart_dio_03]</span></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-10-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-10-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-10-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-10-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-10-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-10-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-10-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-10-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-10-10">10</a></span>
+<span class="normal"><a href="#__codelineno-10-11">11</a></span>
+<span class="normal"><a href="#__codelineno-10-12">12</a></span>
+<span class="normal"><a href="#__codelineno-10-13">13</a></span>
+<span class="normal"><a href="#__codelineno-10-14">14</a></span>
+<span class="normal"><a href="#__codelineno-10-15">15</a></span>
+<span class="normal"><a href="#__codelineno-10-16">16</a></span>
+<span class="normal"><a href="#__codelineno-10-17">17</a></span>
+<span class="normal"><a href="#__codelineno-10-18">18</a></span>
+<span class="normal"><a href="#__codelineno-10-19">19</a></span>
+<span class="normal"><a href="#__codelineno-10-20">20</a></span>
+<span class="normal"><a href="#__codelineno-10-21">21</a></span>
+<span class="normal"><a href="#__codelineno-10-22">22</a></span>
+<span class="normal"><a href="#__codelineno-10-23">23</a></span>
+<span class="normal"><a href="#__codelineno-10-24">24</a></span>
+<span class="normal"><a href="#__codelineno-10-25">25</a></span>
+<span class="normal"><a href="#__codelineno-10-26">26</a></span>
+<span class="normal"><a href="#__codelineno-10-27">27</a></span>
+<span class="normal"><a href="#__codelineno-10-28">28</a></span>
+<span class="normal"><a href="#__codelineno-10-29">29</a></span>
+<span class="normal"><a href="#__codelineno-10-30">30</a></span>
+<span class="normal"><a href="#__codelineno-10-31">31</a></span>
+<span class="normal"><a href="#__codelineno-10-32">32</a></span>
+<span class="normal"><a href="#__codelineno-10-33">33</a></span>
+<span class="normal"><a href="#__codelineno-10-34">34</a></span>
+<span class="normal"><a href="#__codelineno-10-35">35</a></span>
+<span class="normal"><a href="#__codelineno-10-36">36</a></span>
+<span class="normal"><a href="#__codelineno-10-37">37</a></span>
+<span class="normal"><a href="#__codelineno-10-38">38</a></span>
+<span class="normal"><a href="#__codelineno-10-39">39</a></span>
+<span class="normal"><a href="#__codelineno-10-40">40</a></span>
+<span class="normal"><a href="#__codelineno-10-41">41</a></span>
+<span class="normal"><a href="#__codelineno-10-42">42</a></span>
+<span class="normal"><a href="#__codelineno-10-43">43</a></span>
+<span class="normal"><a href="#__codelineno-10-44">44</a></span>
+<span class="normal"><a href="#__codelineno-10-45">45</a></span>
+<span class="normal"><a href="#__codelineno-10-46">46</a></span>
+<span class="normal"><a href="#__codelineno-10-47">47</a></span>
+<span class="normal"><a href="#__codelineno-10-48">48</a></span>
+<span class="normal"><a href="#__codelineno-10-49">49</a></span>
+<span class="normal"><a href="#__codelineno-10-50">50</a></span>
+<span class="normal"><a href="#__codelineno-10-51">51</a></span>
+<span class="normal"><a href="#__codelineno-10-52">52</a></span>
+<span class="normal"><a href="#__codelineno-10-53">53</a></span>
+<span class="normal"><a href="#__codelineno-10-54">54</a></span>
+<span class="normal"><a href="#__codelineno-10-55">55</a></span>
+<span class="normal"><a href="#__codelineno-10-56">56</a></span>
+<span class="normal"><a href="#__codelineno-10-57">57</a></span>
+<span class="normal"><a href="#__codelineno-10-58">58</a></span>
+<span class="normal"><a href="#__codelineno-10-59">59</a></span>
+<span class="normal"><a href="#__codelineno-10-60">60</a></span>
+<span class="normal"><a href="#__codelineno-10-61">61</a></span>
+<span class="normal"><a href="#__codelineno-10-62">62</a></span>
+<span class="normal"><a href="#__codelineno-10-63">63</a></span>
+<span class="normal"><a href="#__codelineno-10-64">64</a></span>
+<span class="normal"><a href="#__codelineno-10-65">65</a></span>
+<span class="normal"><a href="#__codelineno-10-66">66</a></span>
+<span class="normal"><a href="#__codelineno-10-67">67</a></span>
+<span class="normal"><a href="#__codelineno-10-68">68</a></span>
+<span class="normal"><a href="#__codelineno-10-69">69</a></span>
+<span class="normal"><a href="#__codelineno-10-70">70</a></span>
+<span class="normal"><a href="#__codelineno-10-71">71</a></span>
+<span class="normal"><a href="#__codelineno-10-72">72</a></span>
+<span class="normal"><a href="#__codelineno-10-73">73</a></span>
+<span class="normal"><a href="#__codelineno-10-74">74</a></span>
+<span class="normal"><a href="#__codelineno-10-75">75</a></span>
+<span class="normal"><a href="#__codelineno-10-76">76</a></span>
+<span class="normal"><a href="#__codelineno-10-77">77</a></span>
+<span class="normal"><a href="#__codelineno-10-78">78</a></span>
+<span class="normal"><a href="#__codelineno-10-79">79</a></span>
+<span class="normal"><a href="#__codelineno-10-80">80</a></span>
+<span class="normal"><a href="#__codelineno-10-81">81</a></span>
+<span class="normal"><a href="#__codelineno-10-82">82</a></span>
+<span class="normal"><a href="#__codelineno-10-83">83</a></span>
+<span class="normal"><a href="#__codelineno-10-84">84</a></span>
+<span class="normal"><a href="#__codelineno-10-85">85</a></span>
+<span class="normal"><a href="#__codelineno-10-86">86</a></span>
+<span class="normal"><a href="#__codelineno-10-87">87</a></span>
+<span class="normal"><a href="#__codelineno-10-88">88</a></span>
+<span class="normal"><a href="#__codelineno-10-89">89</a></span>
+<span class="normal"><a href="#__codelineno-10-90">90</a></span>
+<span class="normal"><a href="#__codelineno-10-91">91</a></span>
+<span class="normal"><a href="#__codelineno-10-92">92</a></span>
+<span class="normal"><a href="#__codelineno-10-93">93</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="c1">// dart_dio_03.dart</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="c1">// Port van axios-04.ts: handmatig bijhouden van de sessiecookie tussen twee verzoeken.</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3"></a><span class="k">import</span><span class="w"> </span><span class="s1">'package:dio/dio.dart'</span><span class="p">;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4"></a>
+<a id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="kd">final</span><span class="w"> </span><span class="n">Dio</span><span class="w"> </span><span class="n">dio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Dio</span><span class="p">(</span><span class="n">BaseOptions</span><span class="p">(</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="w">  </span><span class="nl">baseUrl:</span><span class="w"> </span><span class="s1">'http://localhost:3000/'</span><span class="p">,</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="w">  </span><span class="nl">connectTimeout:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="w">  </span><span class="nl">receiveTimeout:</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Duration</span><span class="p">(</span><span class="nl">seconds:</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="w">  </span><span class="c1">// we schakelen de standaardvalidatie van de HTTP-status uit om een foutantwoord</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="w">  </span><span class="c1">// zelf te kunnen onderzoeken (zoals error.response in</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="w">  </span><span class="c1">// axios), zonder systematisch via een catch-blok te hoeven gaan</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12"></a><span class="w">  </span><span class="nl">validateStatus:</span><span class="w"> </span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="p">));</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14"></a>
+<a id="__codelineno-10-15" name="__codelineno-10-15"></a><span class="c1">// sessiecookie</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16"></a><span class="k">const</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">sessionCookieName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"connect.sid"</span><span class="p">;</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17"></a><span class="kt">String</span><span class="w"> </span><span class="n">sessionCookie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">''</span><span class="p">;</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18"></a>
+<a id="__codelineno-10-19" name="__codelineno-10-19"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">getRemoteData</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">path</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20"></a><span class="w">  </span><span class="kd">required</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">method</span><span class="p">,</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21"></a><span class="w">  </span><span class="n">Map</span><span class="o">&lt;</span><span class="kt">String</span><span class="p">,</span><span class="w"> </span><span class="kt">dynamic</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">queryParameters</span><span class="p">,</span>
+<a id="__codelineno-10-22" name="__codelineno-10-22"></a><span class="w">  </span><span class="kt">Object</span><span class="o">?</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
+<a id="__codelineno-10-23" name="__codelineno-10-23"></a><span class="w">  </span><span class="n">Options</span><span class="o">?</span><span class="w"> </span><span class="n">options</span><span class="p">,</span>
+<a id="__codelineno-10-24" name="__codelineno-10-24"></a><span class="p">})</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-25" name="__codelineno-10-25"></a><span class="w">  </span><span class="c1">// voor de sessiecookie - we voegen die zelf toe aan de headers van</span>
+<a id="__codelineno-10-26" name="__codelineno-10-26"></a><span class="w">  </span><span class="c1">// elk verzoek, precies zoals axios-04.ts</span>
+<a id="__codelineno-10-27" name="__codelineno-10-27"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">opts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">options</span><span class="w"> </span><span class="o">??</span><span class="w"> </span><span class="n">Options</span><span class="p">(</span><span class="nl">method:</span><span class="w"> </span><span class="n">method</span><span class="p">)).</span><span class="n">copyWith</span><span class="p">(</span>
+<a id="__codelineno-10-28" name="__codelineno-10-28"></a><span class="w">    </span><span class="nl">method:</span><span class="w"> </span><span class="n">method</span><span class="p">,</span>
+<a id="__codelineno-10-29" name="__codelineno-10-29"></a><span class="w">    </span><span class="nl">headers:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-30" name="__codelineno-10-30"></a><span class="w">      </span><span class="p">...</span><span class="o">?</span><span class="n">options</span><span class="o">?</span><span class="p">.</span><span class="n">headers</span><span class="p">,</span>
+<a id="__codelineno-10-31" name="__codelineno-10-31"></a><span class="w">      </span><span class="s1">'Cookie'</span><span class="o">:</span><span class="w"> </span><span class="n">sessionCookie</span><span class="p">,</span>
+<a id="__codelineno-10-32" name="__codelineno-10-32"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-10-33" name="__codelineno-10-33"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-10-34" name="__codelineno-10-34"></a><span class="w">  </span><span class="c1">// uitvoering van het HTTP-verzoek</span>
+<a id="__codelineno-10-35" name="__codelineno-10-35"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">dio</span><span class="p">.</span><span class="n">request</span><span class="p">(</span>
+<a id="__codelineno-10-36" name="__codelineno-10-36"></a><span class="w">    </span><span class="n">path</span><span class="p">,</span>
+<a id="__codelineno-10-37" name="__codelineno-10-37"></a><span class="w">    </span><span class="nl">queryParameters:</span><span class="w"> </span><span class="n">queryParameters</span><span class="p">,</span>
+<a id="__codelineno-10-38" name="__codelineno-10-38"></a><span class="w">    </span><span class="nl">data:</span><span class="w"> </span><span class="n">data</span><span class="p">,</span>
+<a id="__codelineno-10-39" name="__codelineno-10-39"></a><span class="w">    </span><span class="nl">options:</span><span class="w"> </span><span class="n">opts</span><span class="p">,</span>
+<a id="__codelineno-10-40" name="__codelineno-10-40"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-10-41" name="__codelineno-10-41"></a><span class="w">  </span><span class="c1">// we halen de sessiecookie op als die bestaat - response.headers is een</span>
+<a id="__codelineno-10-42" name="__codelineno-10-42"></a><span class="w">  </span><span class="c1">// Dio-object [Headers] (geen eenvoudige Map zoals response.headers in</span>
+<a id="__codelineno-10-43" name="__codelineno-10-43"></a><span class="w">  </span><span class="c1">// axios); response.headers['set-cookie'] geeft een List&lt;String&gt;? terug</span>
+<a id="__codelineno-10-44" name="__codelineno-10-44"></a><span class="w">  </span><span class="kd">final</span><span class="w"> </span><span class="n">setCookie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="n">headers</span><span class="p">[</span><span class="s1">'set-cookie'</span><span class="p">];</span>
+<a id="__codelineno-10-45" name="__codelineno-10-45"></a><span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">setCookie</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-46" name="__codelineno-10-46"></a><span class="w">    </span><span class="c1">// we zoeken de sessiecookie in deze lijst</span>
+<a id="__codelineno-10-47" name="__codelineno-10-47"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">setCookie</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-48" name="__codelineno-10-48"></a><span class="w">      </span><span class="kd">final</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RegExp</span><span class="p">(</span><span class="s1">'^(</span><span class="si">$</span><span class="n">sessionCookieName</span><span class="s1">.+?);'</span><span class="p">).</span><span class="n">firstMatch</span><span class="p">(</span><span class="n">header</span><span class="p">);</span>
+<a id="__codelineno-10-49" name="__codelineno-10-49"></a><span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">result</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-50" name="__codelineno-10-50"></a><span class="w">        </span><span class="c1">// we slaan de sessiecookie op</span>
+<a id="__codelineno-10-51" name="__codelineno-10-51"></a><span class="w">        </span><span class="n">sessionCookie</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">.</span><span class="n">group</span><span class="p">(</span><span class="m">1</span><span class="p">)</span><span class="o">!</span><span class="p">;</span>
+<a id="__codelineno-10-52" name="__codelineno-10-52"></a><span class="w">        </span><span class="k">break</span><span class="p">;</span>
+<a id="__codelineno-10-53" name="__codelineno-10-53"></a><span class="w">      </span><span class="p">}</span>
+<a id="__codelineno-10-54" name="__codelineno-10-54"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-10-55" name="__codelineno-10-55"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-10-56" name="__codelineno-10-56"></a><span class="w">  </span><span class="c1">// het antwoord van de server zit in [response.data]</span>
+<a id="__codelineno-10-57" name="__codelineno-10-57"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">response</span><span class="p">.</span><span class="n">data</span><span class="p">;</span>
+<a id="__codelineno-10-58" name="__codelineno-10-58"></a><span class="p">}</span>
+<a id="__codelineno-10-59" name="__codelineno-10-59"></a>
+<a id="__codelineno-10-60" name="__codelineno-10-60"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">initSession</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-61" name="__codelineno-10-61"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">getRemoteData</span><span class="p">(</span>
+<a id="__codelineno-10-62" name="__codelineno-10-62"></a><span class="w">    </span><span class="s1">'main.php'</span><span class="p">,</span>
+<a id="__codelineno-10-63" name="__codelineno-10-63"></a><span class="w">    </span><span class="nl">method:</span><span class="w"> </span><span class="s1">'GET'</span><span class="p">,</span>
+<a id="__codelineno-10-64" name="__codelineno-10-64"></a><span class="w">    </span><span class="nl">queryParameters:</span><span class="w"> </span><span class="p">{</span><span class="s1">'action'</span><span class="o">:</span><span class="w"> </span><span class="s1">'init-session'</span><span class="p">,</span><span class="w"> </span><span class="s1">'type'</span><span class="o">:</span><span class="w"> </span><span class="s1">'json'</span><span class="p">},</span>
+<a id="__codelineno-10-65" name="__codelineno-10-65"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-10-66" name="__codelineno-10-66"></a><span class="p">}</span>
+<a id="__codelineno-10-67" name="__codelineno-10-67"></a>
+<a id="__codelineno-10-68" name="__codelineno-10-68"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">dynamic</span><span class="o">&gt;</span><span class="w"> </span><span class="n">authenticateUser</span><span class="p">(</span><span class="kt">String</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="kt">String</span><span class="w"> </span><span class="n">password</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-69" name="__codelineno-10-69"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">getRemoteData</span><span class="p">(</span>
+<a id="__codelineno-10-70" name="__codelineno-10-70"></a><span class="w">    </span><span class="s1">'main.php'</span><span class="p">,</span>
+<a id="__codelineno-10-71" name="__codelineno-10-71"></a><span class="w">    </span><span class="nl">method:</span><span class="w"> </span><span class="s1">'POST'</span><span class="p">,</span>
+<a id="__codelineno-10-72" name="__codelineno-10-72"></a><span class="w">    </span><span class="nl">queryParameters:</span><span class="w"> </span><span class="p">{</span><span class="s1">'action'</span><span class="o">:</span><span class="w"> </span><span class="s1">'authenticate-user'</span><span class="p">},</span>
+<a id="__codelineno-10-73" name="__codelineno-10-73"></a><span class="w">    </span><span class="nl">data:</span><span class="w"> </span><span class="p">{</span><span class="s1">'user'</span><span class="o">:</span><span class="w"> </span><span class="n">user</span><span class="p">,</span><span class="w"> </span><span class="s1">'password'</span><span class="o">:</span><span class="w"> </span><span class="n">password</span><span class="p">},</span>
+<a id="__codelineno-10-74" name="__codelineno-10-74"></a><span class="w">    </span><span class="nl">options:</span><span class="w"> </span><span class="n">Options</span><span class="p">(</span><span class="nl">contentType:</span><span class="w"> </span><span class="n">Headers</span><span class="p">.</span><span class="n">formUrlEncodedContentType</span><span class="p">),</span>
+<a id="__codelineno-10-75" name="__codelineno-10-75"></a><span class="w">  </span><span class="p">);</span>
+<a id="__codelineno-10-76" name="__codelineno-10-76"></a><span class="p">}</span>
+<a id="__codelineno-10-77" name="__codelineno-10-77"></a>
+<a id="__codelineno-10-78" name="__codelineno-10-78"></a><span class="c1">// de functie main voert de asynchrone functies een voor een uit</span>
+<a id="__codelineno-10-79" name="__codelineno-10-79"></a><span class="n">Future</span><span class="o">&lt;</span><span class="kt">void</span><span class="o">&gt;</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="kd">async</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-80" name="__codelineno-10-80"></a><span class="w">  </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-81" name="__codelineno-10-81"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"init-session action in progress ----------------"</span><span class="p">);</span>
+<a id="__codelineno-10-82" name="__codelineno-10-82"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">initSession</span><span class="p">();</span>
+<a id="__codelineno-10-83" name="__codelineno-10-83"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"success --------------------------"</span><span class="p">);</span>
+<a id="__codelineno-10-84" name="__codelineno-10-84"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">response1</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-10-85" name="__codelineno-10-85"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"authenticate-user action in progress ---------"</span><span class="p">);</span>
+<a id="__codelineno-10-86" name="__codelineno-10-86"></a><span class="w">    </span><span class="kd">final</span><span class="w"> </span><span class="n">response2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">await</span><span class="w"> </span><span class="n">authenticateUser</span><span class="p">(</span><span class="s1">'admin'</span><span class="p">,</span><span class="w"> </span><span class="s1">'admin'</span><span class="p">);</span>
+<a id="__codelineno-10-87" name="__codelineno-10-87"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"success -------------------"</span><span class="p">);</span>
+<a id="__codelineno-10-88" name="__codelineno-10-88"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"response=</span><span class="si">$</span><span class="n">response2</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-10-89" name="__codelineno-10-89"></a><span class="w">  </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-90" name="__codelineno-10-90"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error ------------------"</span><span class="p">);</span>
+<a id="__codelineno-10-91" name="__codelineno-10-91"></a><span class="w">    </span><span class="n">print</span><span class="p">(</span><span class="s2">"error=</span><span class="si">$</span><span class="n">error</span><span class="s2">"</span><span class="p">);</span>
+<a id="__codelineno-10-92" name="__codelineno-10-92"></a><span class="w">  </span><span class="p">}</span>
+<a id="__codelineno-10-93" name="__codelineno-10-93"></a><span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+<p>Laten we deze code toelichten:</p>
+<ul>
+<li>Regel 12: [validateStatus: (_) =&gt; true]: schakelt de standaardvalidatie van de HTTP-status uit, zodat u een foutantwoord zelf kunt inspecteren zonder altijd een [catch]-blok te hoeven gebruiken—dezelfde keuze als in axios-04.ts.</li>
+<li>[response.headers[&#x27;set-cookie&#x27;]] geeft een [List&lt;String&gt;?] terug: anders dan [response.headers] in Axios (een eenvoudig object) is [response.headers] van Dio een speciaal [Headers]-object, waarvan de indexering altijd een lijst teruggeeft.</li>
+<li>Regel 48: [RegExp(&#x27;^($sessionCookieName.+?);&#x27;).firstMatch(header)]: de sessiecookie wordt handmatig opgehaald en opgeslagen en vervolgens opnieuw ingevoegd in de header [Cookie] van elk volgend verzoek—exact hetzelfde patroon als in axios-04.ts, aangepast aan de API van Dio.</li>
+</ul>
+<p>Het resultaat van de uitvoering is als volgt:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span>
+<span class="normal"><a href="#__codelineno-11-2">2</a></span>
+<span class="normal"><a href="#__codelineno-11-3">3</a></span>
+<span class="normal"><a href="#__codelineno-11-4">4</a></span>
+<span class="normal"><a href="#__codelineno-11-5">5</a></span>
+<span class="normal"><a href="#__codelineno-11-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>init-session action in progress ----------------
+<a id="__codelineno-11-2" name="__codelineno-11-2"></a>success --------------------------
+<a id="__codelineno-11-3" name="__codelineno-11-3"></a>response={action: init-session, status: 700, response: session started with type [json]}
+<a id="__codelineno-11-4" name="__codelineno-11-4"></a>authenticate-user action in progress ---------
+<a id="__codelineno-11-5" name="__codelineno-11-5"></a>success -------------------
+<a id="__codelineno-11-6" name="__codelineno-11-6"></a>response={action: authenticate-user, status: 200, response: Authentication successful [admin, admin]}
+</code></pre></div></td></tr></table></div>
+<h3 id="527-conclusie">5.2.7. <span style="color: #1f4d78">Conclusie</span></h3>
+<p>[package:http] en [package:dio] dekken samen het hele toepassingsgebied van [fetch] en [axios]: een API op laag niveau dicht bij het protocol en een functierijke API met globale configuratie en verbeterde foutafhandeling. De specifieke verschillen ([timeout] dat generiek per [Future] geldt in plaats van per verzoek, het ontbreken van individuele annulering, het ontbreken van automatisch cookiebeheer) komen concreet terug in de HTTP-clients in het volgende hoofdstuk.</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner">
+
+      <div>
+        <a href="https://stahe.github.io" target="_blank">
+          https://stahe.github.io
+        </a>
+        <br>
+        Deze tutorial, geschreven door de AI <strong>Claude</strong> van Anthropic en nagelezen door <strong>Serge Tahé</strong>, wordt aan het publiek ter beschikking gesteld onder de voorwaarden van de licentie
+        <em>Creative Commons Naamsvermelding – Niet-commercieel –
+        Gelijk delen 3.0 Unported</em>.
+
+      </div>
+
+    </div>
+  </div>
+
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.sections", "navigation.indexes", "navigation.expand", "toc.integrate", "navigation.top"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="javascripts/focus.js"></script>
+      
+    
+  </body>
+</html>
